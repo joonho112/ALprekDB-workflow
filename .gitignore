@@ -1,0 +1,31 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# targets cache
+_targets/
+
+# Pipeline outputs
+output/
+
+# User-specific config (contains data paths)
+config.yml
+
+# renv library (lockfile IS tracked)
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+
+# Quarto cache
+report/.quarto/
+report/_freeze/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,58 @@
+# ============================================================================
+# ALprekDB-workflow Configuration
+# ============================================================================
+# Copy this file to config.yml and edit to match your setup.
+# config.yml is gitignored — it will not be committed to version control.
+#
+# Usage:
+#   cp config-example.yml config.yml
+#   # Edit config.yml with your data directory path
+#   targets::tar_make()
+# ============================================================================
+
+# Processing mode: "synthetic" or "real"
+# - synthetic: generates fake data using ALprekDB's synthetic generators (no files needed)
+# - real: processes actual ADECE Excel files from data_dir
+mode: "synthetic"
+
+
+# ── Real Mode Settings (required only when mode = "real") ────────────────────
+
+# Absolute or relative path to the directory containing ADECE Excel files
+data_dir: "path/to/ADECE Data_Download"
+
+# Budget source files (one per school year)
+budget_files:
+  "2021-2022": "rptClassBudgets 2021-2022.xlsx"
+  "2022-2023": "rptClassBudgets 2022-2023.xlsx"
+  "2023-2024": "rptClassBudgets 2023-2024.xlsx"
+  "2024-2025": "24-25 FCPK Budgets.xlsx"
+
+# Classroom source files (one per school year)
+classroom_files:
+  "2021-2022": "FCPK Classroom Details 21-22.xlsx"
+  "2022-2023": "FCPK Classroom Details 22-23.xlsx"
+  "2023-2024": "FCPK Classroom Details 23-24.xlsx"
+  "2024-2025": "24-25 Classroom Details.xlsx"
+
+# Student source files (one per school year)
+student_files:
+  "2021-2022": "FCPK Student Details 21-22.xlsx"
+  "2022-2023": "FCPK Student Details 22-23.xlsx"
+  "2023-2024": "FCPK Student Details 23-24.xlsx"
+  "2024-2025": "24-25 FCPK Child Details.xlsx"
+
+
+# ── Synthetic Mode Settings (used when mode = "synthetic") ───────────────────
+
+synthetic:
+  n_classrooms: 50     # Classrooms per year
+  n_students: 500      # Total students per year
+  n_years: 4           # Number of school years (1-4)
+  seed: 42             # Random seed for reproducibility
+
+
+# ── Output Settings ──────────────────────────────────────────────────────────
+
+output_dir: "output"
+db_path: "output/db/alprekdb.duckdb"
